@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyfi Bike Park — Ride the Mountain</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0A0C09;--dark:#131510;--card:#1A1D18;--amber:#D4500A;--amber-light:#E8631E;--moss:#3D5230;--moss-light:#4E6840;--offwhite:#F0EDE6;--muted:#8A8F85;--border:#2A2D28}
+body{background:var(--black);color:var(--offwhite);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:linear-gradient(to bottom,rgba(10,12,9,0.95),transparent)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.12em;color:var(--offwhite)}
+.nav-logo span{color:var(--amber)}
+.nav-links{display:flex;gap:2.5rem;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.nav-links a:hover{color:var(--offwhite)}
+.nav-cta{background:var(--amber);color:var(--offwhite);padding:0.55rem 1.4rem;border-radius:2px;font-size:0.82rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--amber-light)}
+.hero{position:relative;height:100vh;min-height:680px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#0A0C09 0%,#1A2A12 40%,#0A1A08 70%,#050705 100%)}
+.topo-svg{position:absolute;inset:0;opacity:0.12;pointer-events:none}
+.hero-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,12,9,1) 0%,rgba(10,12,9,0.3) 40%,transparent 70%)}
+.hero-eyebrow{font-size:0.75rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,11vw,9rem);line-height:0.9;letter-spacing:0.02em;color:var(--offwhite);margin-bottom:1.5rem}
+.hero-title span{color:var(--amber)}
+.hero-sub{font-size:1rem;color:rgba(240,237,230,0.6);max-width:480px;margin-bottom:2.5rem;line-height:1.7;font-weight:300}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--amber);color:var(--offwhite);padding:0.85rem 2rem;border-radius:2px;font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border:none;transition:background 0.2s;display:inline-block}
+.btn-primary:hover{background:var(--amber-light)}
+.btn-secondary{background:transparent;color:var(--offwhite);padding:0.85rem 2rem;border-radius:2px;font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(240,237,230,0.25);transition:border-color 0.2s;display:inline-block}
+.btn-secondary:hover{border-color:rgba(240,237,230,0.6)}
+.hero-stats{position:absolute;right:3rem;bottom:5rem;display:flex;flex-direction:column;gap:2rem;text-align:right}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--offwhite);line-height:1}
+.stat-label{font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-top:0.2rem}
+.stat-accent{color:var(--amber)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;color:var(--muted);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--amber),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.4;transform:scaleY(0.6) translateY(-10px)}50%{opacity:1;transform:scaleY(1) translateY(0)}}
+.section-divider{border:none;border-top:1px solid var(--border);margin:0}
+.section{padding:6rem 3rem}
+.section-alt{background:var(--dark)}
+.section-label{font-size:0.7rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:0.8rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:0.95;color:var(--offwhite);margin-bottom:1.5rem}
+.section-body{font-size:0.95rem;color:rgba(240,237,230,0.6);max-width:560px;line-height:1.8;font-weight:300}
+.trails-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:4rem}
+.trail-card{background:var(--black);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:background 0.3s;cursor:pointer}
+.trail-card:hover{background:var(--card)}
+.trail-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--trail-color,var(--amber))}
+.trail-difficulty{font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:2px;display:inline-block;margin-bottom:1rem;background:rgba(255,255,255,0.06);color:var(--trail-color,var(--amber))}
+.trail-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.04em;color:var(--offwhite);margin-bottom:0.6rem;line-height:1.1}
+.trail-desc{font-size:0.82rem;color:var(--muted);line-height:1.6}
+.trail-length{margin-top:1.2rem;font-size:0.78rem;color:rgba(240,237,230,0.4);letter-spacing:0.05em}
+.uplift-section{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:4rem}
+.uplift-visual{background:var(--card);position:relative;overflow:hidden;min-height:400px;display:flex;align-items:center;justify-content:center}
+.uplift-info{padding:3.5rem;background:var(--dark)}
+.uplift-feature{display:flex;gap:1rem;align-items:flex-start;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.uplift-feature:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.feature-icon{width:40px;height:40px;background:rgba(212,80,10,0.12);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--amber);font-size:1.1rem}
+.feature-text h4{font-size:0.85rem;font-weight:600;color:var(--offwhite);margin-bottom:0.3rem;letter-spacing:0.02em}
+.feature-text p{font-size:0.8rem;color:var(--muted);line-height:1.6}
+.reviews-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.review-card{background:var(--card);padding:1.8rem;border-radius:2px;border:1px solid var(--border)}
+.review-stars{color:var(--amber);font-size:0.7rem;letter-spacing:0.1em;margin-bottom:1rem}
+.review-text{font-size:0.85rem;color:rgba(240,237,230,0.7);line-height:1.7;margin-bottom:1.2rem;font-style:italic}
+.review-author{font-size:0.75rem;font-weight:600;color:var(--offwhite);letter-spacing:0.05em}
+.review-meta{font-size:0.7rem;color:var(--muted);margin-top:0.2rem}
+.rating-hero{display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem}
+.rating-num{font-family:'Bebas Neue',sans-serif;font-size:6rem;line-height:1;color:var(--offwhite)}
+.rating-context{color:var(--muted);font-size:0.85rem;line-height:1.6}
+.rating-context span{color:var(--amber);font-weight:600;display:block;font-size:1rem}
+.cafe-grid{display:grid;grid-template-columns:5fr 4fr;gap:4rem;align-items:center;margin-top:4rem}
+.cafe-menu{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:2rem}
+.menu-item{background:var(--black);padding:1.2rem 1.5rem}
+.menu-item h5{font-size:0.78rem;font-weight:600;color:var(--offwhite);margin-bottom:0.3rem;letter-spacing:0.04em}
+.menu-item p{font-size:0.75rem;color:var(--muted)}
+.cafe-aside h3{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--offwhite);line-height:1;margin-bottom:1rem}
+.cafe-aside p{font-size:0.88rem;color:rgba(240,237,230,0.6);line-height:1.8;margin-bottom:1.5rem;font-weight:300}
+.opening-times{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:1.5rem}
+.time-row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.82rem}
+.time-row:last-child{border-bottom:none}
+.time-day{color:var(--muted);letter-spacing:0.05em}
+.time-val{color:var(--offwhite);font-weight:500}
+.time-val.open{color:var(--amber)}
+.book-banner{background:var(--amber);padding:5rem 3rem;text-align:center}
+.book-banner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);color:var(--offwhite);line-height:0.95;margin-bottom:1.5rem;letter-spacing:0.02em}
+.book-banner p{font-size:1rem;color:rgba(240,237,230,0.8);margin-bottom:2.5rem;font-weight:300;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.7}
+.btn-dark{background:var(--black);color:var(--offwhite);padding:1rem 2.5rem;border-radius:2px;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:none;display:inline-block;transition:opacity 0.2s}
+.btn-dark:hover{opacity:0.85}
+.location-section{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:4rem;border:1px solid var(--border)}
+.location-info{padding:3rem;background:var(--dark)}
+.location-info h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--offwhite);margin-bottom:1.5rem}
+.address-block{background:var(--card);border-radius:2px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;font-size:0.85rem;color:rgba(240,237,230,0.7);line-height:1.8}
+.map-placeholder{background:var(--card);min-height:340px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.direction-tip{display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:1rem;font-size:0.82rem}
+.tip-dot{width:6px;height:6px;background:var(--amber);border-radius:50%;flex-shrink:0;margin-top:0.5rem}
+.tip-text{color:var(--muted);line-height:1.6}
+footer{background:var(--dark);border-top:1px solid var(--border);padding:3rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem}
+.footer-brand .bebas{font-size:1.4rem;letter-spacing:0.1em;color:var(--offwhite);margin-bottom:0.8rem}
+.footer-brand .bebas span{color:var(--amber)}
+.footer-brand p{font-size:0.8rem;color:var(--muted);line-height:1.7;max-width:240px}
+.footer-col h4{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.footer-col a{display:block;font-size:0.82rem;color:rgba(240,237,230,0.5);margin-bottom:0.6rem;transition:color 0.2s}
+.footer-col a:hover{color:var(--offwhite)}
+.footer-bottom{border-top:1px solid var(--border);padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:0.75rem;color:var(--muted)}
+.footer-tag{font-size:0.75rem;color:var(--muted)}
+.footer-tag span{color:var(--amber)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo bebas">DYFI<span>.</span>BIKE</div>
+  <div class="nav-links">
+    <a href="#">Trails</a>
+    <a href="#">Uplift</a>
+    <a href="#">Café</a>
+    <a href="#">Location</a>
+  </div>
+  <button class="nav-cta">Book Uplift</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="topo-svg" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#4E6840" stroke-width="1">
+      <path d="M-100,600 C200,560 350,480 550,420 S850,340 1000,280 S1150,220 1300,180"/>
+      <path d="M-100,560 C180,510 320,440 520,375 S820,290 990,230 S1150,170 1300,140"/>
+      <path d="M-100,520 C160,460 290,400 490,340 S790,250 970,185 S1140,130 1300,105"/>
+      <path d="M-100,480 C140,420 260,360 460,300 S760,215 950,145 S1130,95 1300,75"/>
+      <path d="M-100,440 C120,380 230,320 430,258 S730,180 920,110 S1120,65 1300,48"/>
+      <path d="M-100,400 C100,340 200,280 400,218 S700,148 890,80 S1110,40 1300,25"/>
+      <path d="M-100,640 C220,608 380,530 580,475 S870,400 1020,345 S1165,285 1300,260"/>
+      <path d="M-100,680 C240,655 400,590 600,545 S880,480 1050,430 S1180,375 1300,358"/>
+    </g>
+    <g fill="none" stroke="#D4500A" stroke-width="0.5" opacity="0.4">
+      <path d="M600,0 C580,80 560,160 530,240 S490,360 470,440 S450,520 440,600"/>
+      <path d="M700,0 C690,90 670,175 650,255 S610,365 595,445 S578,525 568,620"/>
+      <path d="M480,0 C460,75 440,150 420,228 S390,348 368,430 S348,512 338,595"/>
+    </g>
+  </svg>
+  <div class="hero-gradient"></div>
+  <div style="position:relative;z-index:2">
+    <p class="hero-eyebrow">Dan Atherton · Esgair Forest · Mid Wales</p>
+    <h1 class="hero-title">RIDE<br>THE<br><span>MOUNTAIN</span></h1>
+    <p class="hero-sub">650 acres of World Cup–grade downhill and enduro trails carved into the Welsh hillside. Built by the Athertons. Open to everyone willing to earn it.</p>
+    <div class="hero-actions">
+      <a href="https://www.dyfibikepark.co.uk/book/uplift" target="_blank"><button class="btn-primary">Book Uplift — £48</button></a>
+      <button class="btn-secondary">View Trails</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num"><span class="stat-accent">650</span></div><div class="stat-label">Acres of mountain</div></div>
+    <div><div class="stat-num"><span class="stat-accent">666</span>m</div><div class="stat-label">Summit elevation</div></div>
+    <div><div class="stat-num"><span class="stat-accent">4.9</span></div><div class="stat-label">529 reviews</div></div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<section class="section section-alt">
+  <p class="section-label">The Trails</p>
+  <h2 class="section-title">18 TRACKS.<br>ZERO COMPROMISES.</h2>
+  <p class="section-body">From the Super-Swooper red to the triple-black of Oakley's Icon Way — every trail has been shaped by riders who race at World Cup level. Technical, steep, and fast. Every one of them.</p>
+  <div class="trails-grid">
+    <div class="trail-card" style="--trail-color:#D4500A"><span class="trail-difficulty">Red Grade</span><div class="trail-name">Super-Swooper</div><p class="trail-desc">The gateway trail. Fast berms, forgiving lines, rolling terrain — the best way to read the mountain before you commit.</p><div class="trail-length">Lower mountain · 6–8 min descent</div></div>
+    <div class="trail-card" style="--trail-color:#aaaaaa"><span class="trail-difficulty" style="color:#aaa">Black Diamond</span><div class="trail-name">50 Hits</div><p class="trail-desc">Jump line above the café. Tightly packed features — tables, hips, bowls and dips. Pinpoint precision required throughout.</p><div class="trail-length">Mid mountain · 7–10 min descent</div></div>
+    <div class="trail-card" style="--trail-color:#E8631E"><span class="trail-difficulty" style="color:#E8631E">Triple Black ◆◆◆</span><div class="trail-name">Oakley's Icon Way</div><p class="trail-desc">The hardest trail in the park. Steep, technical, and relentless. Built for those who've already conquered everything below it.</p><div class="trail-length">Top Mountain · 4.5–9 min descent</div></div>
+    <div class="trail-card" style="--trail-color:#8A8F85"><span class="trail-difficulty" style="color:#8A8F85">Double Black</span><div class="trail-name">Top Mountain Lines</div><p class="trail-desc">Start at 400m elevation from the Land Rover drop. Long, committing runs with exposure and consequence at every turn.</p><div class="trail-length">Top Mountain · Full descents</div></div>
+    <div class="trail-card" style="--trail-color:#D4500A"><span class="trail-difficulty">Red Grade</span><div class="trail-name">Valley Edge Trail</div><p class="trail-desc">Machine-built flow trail following the western valley edge. Fast and flowy — tight berms and rollers that build in pace.</p><div class="trail-length">Lower mountain · 5–7 min descent</div></div>
+    <div class="trail-card" style="--trail-color:#4E6840"><span class="trail-difficulty" style="color:#4E6840">Enduro</span><div class="trail-name">Enduro Runs</div><p class="trail-desc">Pedal access trails for self-sufficient riders. More technical climbing in exchange for long, uninterrupted stages back down.</p><div class="trail-length">Full mountain · Variable</div></div>
+  </div>
+  <div style="margin-top:2.5rem;text-align:center"><button class="btn-secondary">View all 18 trails</button></div>
+</section>
+
+<section class="section">
+  <p class="section-label">The Uplift</p>
+  <h2 class="section-title">LAND ROVER<br>TO THE SUMMIT</h2>
+  <p class="section-body">No chairlifts. No gondolas. A trusty Land Rover takes you to the top in 12 minutes, rain or shine, every session. Open all year because we built it that way.</p>
+  <div class="uplift-section">
+    <div class="uplift-visual">
+      <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;inset:0" preserveAspectRatio="none">
+        <defs><linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4500A" stop-opacity="0.3"/><stop offset="100%" stop-color="#D4500A" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0,360 L0,280 C60,260 100,200 140,170 S220,120 280,80 S360,40 480,20 L480,360 Z" fill="url(#elevGrad)"/>
+        <path d="M0,280 C60,260 100,200 140,170 S220,120 280,80 S360,40 480,20" fill="none" stroke="#D4500A" stroke-width="2"/>
+        <line x1="0" y1="280" x2="480" y2="280" stroke="#2A2D28" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="0" y1="20" x2="480" y2="20" stroke="#2A2D28" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="8" y="278" fill="#8A8F85" font-size="10" font-family="Inter,sans-serif">200m</text>
+        <text x="8" y="26" fill="#8A8F85" font-size="10" font-family="Inter,sans-serif">666m</text>
+        <circle cx="480" cy="20" r="5" fill="#D4500A"/>
+        <circle cx="0" cy="280" r="5" fill="#4E6840"/>
+        <text x="340" y="14" fill="#D4500A" font-size="9" font-family="Inter,sans-serif" font-weight="600">TOP MOUNTAIN</text>
+        <text x="8" y="310" fill="#4E6840" font-size="9" font-family="Inter,sans-serif" font-weight="600">BASE CAMP</text>
+        <text x="160" y="200" fill="#F0EDE6" font-size="9" font-family="Inter,sans-serif" fill-opacity="0.4">12 min uplift by Land Rover</text>
+      </svg>
+    </div>
+    <div class="uplift-info">
+      <div class="uplift-feature"><div class="feature-icon"><i class="ti ti-car"></i></div><div class="feature-text"><h4>Land Rover uplift</h4><p>4×4 transport from base to 400m elevation. 12 minutes up, 5–10 minutes down. All day, every session.</p></div></div>
+      <div class="uplift-feature"><div class="feature-icon"><i class="ti ti-calendar"></i></div><div class="feature-text"><h4>Open year-round</h4><p>Saturday and Sunday, 10am–4pm. We designed the uplift to run in snow and ice. No excuses to stay home.</p></div></div>
+      <div class="uplift-feature"><div class="feature-icon"><i class="ti ti-ticket"></i></div><div class="feature-text"><h4>Book in advance</h4><p>£48 full day pass. Spots sell out regularly — book ahead or risk missing out. No walk-up guarantee on peak days.</p></div></div>
+      <div class="uplift-feature"><div class="feature-icon"><i class="ti ti-bolt"></i></div><div class="feature-text"><h4>E-bikes welcome</h4><p>EAPC-compliant e-bikes with motor assist up to 15.5mph are permitted on all trails and the uplift.</p></div></div>
+      <div style="margin-top:2rem"><a href="https://www.dyfibikepark.co.uk/book/uplift" target="_blank"><button class="btn-primary" style="width:100%;text-align:center">Book Uplift — £48</button></a></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section section-alt">
+  <p class="section-label">What riders say</p>
+  <div class="rating-hero">
+    <div class="rating-num">4.9</div>
+    <div class="rating-context"><span>★★★★★</span>529 reviews on Google<br>Rated the best gravity MTB venue in the UK</div>
+  </div>
+  <div class="reviews-strip">
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Dyfi is the best place for gravity mountain biking in the UK. Most UK bike parks lack elevation and have to cram a lot into short, slow runs. Dyfi doesn't have that problem — you can really let rip."</p><div class="review-author">Rob Swain</div><div class="review-meta">6 months ago</div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Amazing trails, vibes and views. Built so much confidence over the weekend. The features are huge but many are rollable — managed to hit things I never thought I would. Can't wait to go back."</p><div class="review-author">Verified rider</div><div class="review-meta">Recent visit</div></div>
+    <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Fantastic bike park maintained to the very highest standard. Staff and café are brilliant. You feel very welcome and very well looked after — even after coming off on the trails."</p><div class="review-author">Jason Woodall</div><div class="review-meta">Local Guide · 8 months ago</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <p class="section-label">The Café</p>
+  <div class="cafe-grid">
+    <div>
+      <h2 class="section-title">FUEL FOR<br>THE DESCENT.</h2>
+      <p class="section-body">Home-cooked food, proper coffee, and a roaring fire at the base of the mountain. The café is part of the ride — show up early for the legendary breakfast wraps, stay late for the stories.</p>
+      <div class="cafe-menu">
+        <div class="menu-item"><h5>Breakfast Wraps</h5><p>Legendary. Come early or miss out.</p></div>
+        <div class="menu-item"><h5>Home Cooked Mains</h5><p>Hearty, seasonal, done properly.</p></div>
+        <div class="menu-item"><h5>Gourmet Coffee</h5><p>Proper espresso. Not an afterthought.</p></div>
+        <div class="menu-item"><h5>Cakes & Snacks</h5><p>Fuel between laps. Worth stopping for.</p></div>
+      </div>
+    </div>
+    <div class="cafe-aside">
+      <h3>OPEN HOURS</h3>
+      <p>At the base of the mountain, surrounded by trees. The fire's usually on. The food is worth riding for on its own.</p>
+      <div class="opening-times">
+        <div class="time-row"><span class="time-day">Mon – Fri</span><span class="time-val">Closed</span></div>
+        <div class="time-row"><span class="time-day">Saturday</span><span class="time-val open">10:00 – 16:00</span></div>
+        <div class="time-row"><span class="time-day">Sunday</span><span class="time-val open">10:00 – 16:00</span></div>
+        <div class="time-row"><span class="time-day">Bank Holidays</span><span class="time-val open">Check site</span></div>
+      </div>
+      <p style="font-size:0.75rem;color:var(--muted);margin-top:1rem;line-height:1.6">Free car park, onsite toilets, and a shop stocking spares, riding gear, and Dyfi merchandise.</p>
+    </div>
+  </div>
+</section>
+
+<div class="book-banner">
+  <h2>READY TO<br>RUN IT?</h2>
+  <p>One day pass, unlimited laps, Land Rover uplift included. Book your spot before it sells out.</p>
+  <a href="https://www.dyfibikepark.co.uk/book/uplift" target="_blank"><button class="btn-dark">Book Uplift — £48 per day</button></a>
+</div>
+
+<section class="section section-alt">
+  <p class="section-label">Getting here</p>
+  <h2 class="section-title">FIND THE<br>MOUNTAIN</h2>
+  <div class="location-section">
+    <div class="location-info">
+      <h3>Esgair Forest, Wales</h3>
+      <div class="address-block">Dyfi Bike Park<br>Esgair Forest, Pantperthog<br>Machynlleth, SY20 9AS<br>Wales, United Kingdom</div>
+      <div style="margin-bottom:1.5rem">
+        <div class="direction-tip"><div class="tip-dot"></div><div class="tip-text">3 miles north of Machynlleth, just off the A487 towards Dolgellau</div></div>
+        <div class="direction-tip"><div class="tip-dot"></div><div class="tip-text">Clearly signposted from the main road at Pantperthog</div></div>
+        <div class="direction-tip"><div class="tip-dot"></div><div class="tip-text">Free on-site car park for all riders</div></div>
+        <div class="direction-tip"><div class="tip-dot"></div><div class="tip-text">Nearest town Machynlleth has hotels, B&Bs, and food for multi-day visits</div></div>
+      </div>
+      <a href="https://maps.google.com/?q=Dyfi+Bike+Park+Machynlleth" target="_blank"><button class="btn-primary">Open in Google Maps</button></a>
+    </div>
+    <div class="map-placeholder">
+      <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;inset:0">
+        <rect width="360" height="300" fill="#1A1D18"/>
+        <path d="M0,200 C80,180 150,140 200,100 S300,50 360,30" fill="none" stroke="#3D5230" stroke-width="1.5"/>
+        <path d="M0,240 C90,215 160,175 210,140 S310,90 360,70" fill="none" stroke="#2A3525" stroke-width="1"/>
+        <path d="M0,170 C70,150 130,115 178,85 S288,40 360,20" fill="none" stroke="#3D5230" stroke-width="1"/>
+        <rect x="155" y="138" width="50" height="3" rx="1" fill="#8A8F85"/>
+        <rect x="110" y="118" width="45" height="3" rx="1" fill="#8A8F85" transform="rotate(-35,132,119)"/>
+        <circle cx="180" cy="140" r="10" fill="#D4500A" opacity="0.9"/>
+        <circle cx="180" cy="140" r="5" fill="#F0EDE6"/>
+        <circle cx="180" cy="140" r="20" fill="none" stroke="#D4500A" stroke-width="1" opacity="0.3"/>
+        <text x="195" y="136" fill="#F0EDE6" font-size="9" font-family="Inter,sans-serif" font-weight="600">Dyfi Bike Park</text>
+        <text x="195" y="148" fill="#8A8F85" font-size="8" font-family="Inter,sans-serif">Machynlleth, SY20 9AS</text>
+        <text x="16" y="285" fill="#2A2D28" font-size="9" font-family="Inter,sans-serif">Map for illustration only</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="bebas">DYFI<span>.</span>BIKE</div>
+    <p>World-class downhill and enduro mountain biking in Mid Wales. Built by Dan Atherton and the Dyfi dig crew since 2019.</p>
+    <p style="margin-top:0.8rem;font-size:0.75rem;color:var(--muted)">ride@dyfibikepark.co.uk</p>
+  </div>
+  <div class="footer-col"><h4>Riding</h4><a href="#">All Trails</a><a href="#">Book Uplift</a><a href="#">Trail Map</a><a href="#">E-bikes</a><a href="#">Coaching</a></div>
+  <div class="footer-col"><h4>Visit</h4><a href="#">Café & Food</a><a href="#">Opening Hours</a><a href="#">Getting Here</a><a href="#">Accommodation</a><a href="#">Shop</a></div>
+  <div class="footer-col"><h4>About</h4><a href="#">The Park</a><a href="#">Dan Atherton</a><a href="#">Atherton Bikes</a><a href="#">News</a><a href="#">Contact</a></div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 Dyfi Bike Park Ltd. All rights reserved.</span>
+  <span class="footer-tag">Esgair Forest, Machynlleth · <span>SY20 9AS Wales</span></span>
+</div>
+
+</body>
+</html>
